@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env files (SECRETOS)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log

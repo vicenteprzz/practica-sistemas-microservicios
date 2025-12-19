@@ -1,0 +1,44 @@
+services:
+
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"   # opcional, para acceder desde Compass
+    volumes:
+      - mongo-data:/data/db   # persistencia de Mongo
+
+  predict:
+    build:
+      context: ./predict.Vicente
+    image: predict:1.0
+    container_name: predict
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file:
+      - ./predict.Vicente/.env.docker
+    ports:
+      - "3002:3002"
+  
+  acquire:
+    build:
+      context: ./acquire.Vicente
+    image: acquire:1.0
+    container_name: acquire
+    env_file:
+      - ./acquire.Vicente/.env.docker
+    ports:
+    - "3001:3001"
+
+  orchestrator:
+    build: ./orchestrator.Vicente
+    container_name: orchestrator
+    ports:
+      - "8080:8080"
+
+
+
+volumes:
+  mongo-data:
